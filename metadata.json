@@ -1,0 +1,6 @@
+{
+  "name": "Colony Saturday Planner",
+  "description": "A step-by-step interactive planner to ask a partner out for Saturday.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

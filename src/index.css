@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  
+  --color-canvas: #FDFAF6;
+  --color-ink: #1C1C1E;
+  --color-accent: #F2A7A0;
+  --color-highlight: #D4A853;
+  --color-sand: #F4ECE1;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated Button Stars CSS */
+.btn-sparkle {
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-sparkle .star {
+  position: absolute;
+  filter: drop-shadow(0 0 0 transparent);
+  z-index: -5;
+  fill: var(--color-canvas);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-sparkle .star-1 {
+  top: 20%; left: 20%; width: 22px;
+  transition: opacity 0.3s ease, top 0.8s cubic-bezier(0.05, 0.83, 0.43, 0.96), left 0.8s cubic-bezier(0.05, 0.83, 0.43, 0.96), transform 0.8s ease;
+}
+
+.btn-sparkle .star-2 {
+  top: 45%; left: 45%; width: 14px;
+  transition: opacity 0.3s ease, top 0.8s cubic-bezier(0, 0.4, 0, 1.01), left 0.8s cubic-bezier(0, 0.4, 0, 1.01), transform 0.8s ease;
+}
+
+.btn-sparkle .star-3 {
+  top: 40%; left: 40%; width: 7px;
+  transition: opacity 0.3s ease, top 0.8s cubic-bezier(0, 0.4, 0, 1.01), left 0.8s cubic-bezier(0, 0.4, 0, 1.01), transform 0.8s ease;
+}
+
+.btn-sparkle .star-4 {
+  top: 20%; left: 40%; width: 9px;
+  transition: opacity 0.3s ease, top 0.6s cubic-bezier(0, 0.4, 0, 1.01), left 0.6s cubic-bezier(0, 0.4, 0, 1.01), transform 0.6s ease;
+}
+
+.btn-sparkle .star-5 {
+  top: 25%; left: 45%; width: 15px;
+  transition: opacity 0.3s ease, top 0.6s cubic-bezier(0, 0.4, 0, 1.01), left 0.6s cubic-bezier(0, 0.4, 0, 1.01), transform 0.6s ease;
+}
+
+.btn-sparkle .star-6 {
+  top: 5%; left: 50%; width: 8px;
+  transition: opacity 0.3s ease, top 0.8s ease, left 0.8s ease, transform 0.8s ease;
+}
+
+.btn-sparkle:not(:disabled):hover .star {
+  opacity: 1;
+}
+
+.btn-sparkle:not(:disabled):hover .star-1 {
+  top: -45%; left: -20%; 
+  fill: var(--color-highlight);
+  filter: drop-shadow(0 0 6px rgba(212,168,83,0.4));
+  transform: rotate(45deg) scale(1.1);
+  z-index: 2;
+}
+
+.btn-sparkle:not(:disabled):hover .star-2 {
+  top: -25%; left: 15%; 
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 6px rgba(242,167,160,0.4));
+  transform: rotate(-30deg) scale(1.1);
+  z-index: 2;
+}
+
+.btn-sparkle:not(:disabled):hover .star-3 {
+  top: 65%; left: 20%; 
+  fill: var(--color-highlight);
+  filter: drop-shadow(0 0 4px rgba(212,168,83,0.4));
+  transform: rotate(15deg) scale(1.2);
+  z-index: 2;
+}
+
+.btn-sparkle:not(:disabled):hover .star-4 {
+  top: 30%; left: 95%; 
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 5px rgba(242,167,160,0.4));
+  transform: rotate(15deg) scale(1.1);
+  z-index: 2;
+}
+
+.btn-sparkle:not(:disabled):hover .star-5 {
+  top: 15%; left: 110%; 
+  fill: var(--color-highlight);
+  filter: drop-shadow(0 0 6px rgba(212,168,83,0.4));
+  transform: rotate(-15deg) scale(1.1);
+  z-index: 2;
+}
+
+.btn-sparkle:not(:disabled):hover .star-6 {
+  top: 75%; left: 65%; 
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 4px rgba(242,167,160,0.4));
+  transform: rotate(45deg) scale(1.2);
+  z-index: 2;
+}
