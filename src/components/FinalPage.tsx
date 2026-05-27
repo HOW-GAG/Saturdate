@@ -5,7 +5,7 @@ import confetti from "canvas-confetti";
 import ItineraryCard from "./ItineraryCard";
 import Countdown from "./Countdown";
 import AnimatedButton from "./AnimatedButton";
-import { Download, Loader2 } from "lucide-react";
+import { Download } from "lucide-react";
 
 interface FinalPageProps {
   key?: React.Key;
@@ -109,18 +109,9 @@ export default function FinalPage({ choices, summaryMessage }: FinalPageProps) {
         <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-white shadow-sm border border-ink/5 rounded-full w-12 h-12 flex items-center justify-center">
           <span className="text-2xl pt-1">💌</span>
         </div>
-        {summaryMessage ? (
           <p className="font-serif text-xl md:text-2xl text-ink/80 leading-relaxed italic mt-4">
             "{summaryMessage}"
           </p>
-        ) : (
-          <div className="flex flex-col items-center justify-center py-6 text-ink/50 mt-4">
-            <Loader2 className="w-6 h-6 animate-spin mb-4" />
-            <p className="font-sans text-[10px] uppercase tracking-widest font-bold">
-              Writing a sweet note...
-            </p>
-          </div>
-        )}
       </motion.div>
 
       <motion.div

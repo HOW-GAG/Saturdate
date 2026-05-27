@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import IntroPage from "./components/IntroPage";
 import QuestionStep from "./components/QuestionStep";
 import ReactionOverlay from "./components/ReactionOverlay";
 import FinalPage from "./components/FinalPage";
 import { questions } from "./data/questions";
-import { useGeminiReaction } from "./hooks/useGeminiReaction";
+import { useReaction } from "./hooks/useGeminiReaction";
 
 type StepIndex = -1 | 0 | 1 | 2 | 3 | 4 | 5;
 
@@ -83,7 +83,7 @@ export default function App() {
   // Reaction state
   const [showReaction, setShowReaction] = useState(false);
   const [reactionText, setReactionText] = useState<string | null>(null);
-  const { generateReaction, generateSummary, loading } = useGeminiReaction();
+  const { generateReaction, generateSummary } = useReaction();
 
   // Final summary state
   const [finalSummary, setFinalSummary] = useState<string | null>(null);
@@ -92,30 +92,31 @@ export default function App() {
     setCurrentStep(0);
   };
 
-  const handleAnswer = async (answer: string) => {
+  const handleAnswer = (answer: string) => {
     const activeQuestion = questions[currentStep as number];
     if (!activeQuestion) return;
 
     const newChoices = { ...choices, [activeQuestion.field]: answer };
     setChoices(newChoices);
 
-    setShowReaction(true);
-    const reaction = await generateReaction(activeQuestion.question, answer);
+    // Generate reaction instantly from the local bank
+    const reaction = generateReaction(activeQuestion.field, answer);
     setReactionText(reaction);
+    setShowReaction(true);
   };
 
   const handleNextStep = () => {
     setShowReaction(false);
     setReactionText(null);
-    setCurrentStep((prev) => (prev + 1) as StepIndex);
-  };
 
-  useEffect(() => {
-    if (currentStep === 5 && !finalSummary) {
-      // Trigger summary generation when entering final step
-      generateSummary(choices).then(setFinalSummary);
+    const nextStep = (currentStep + 1) as StepIndex;
+    setCurrentStep(nextStep);
+
+    // If moving to the final page, generate summary immediately
+    if (nextStep === questions.length) {
+      setFinalSummary(generateSummary());
     }
-  }, [currentStep, choices, finalSummary, generateSummary]);
+  };
 
   return (
     <main className="min-h-screen relative overflow-hidden bg-[var(--color-canvas)]">
@@ -148,9 +149,9 @@ export default function App() {
       <ReactionOverlay
         isOpen={showReaction}
         text={reactionText}
-        loading={loading}
         onNext={handleNextStep}
       />
     </main>
   );
 }
+
